@@ -1,0 +1,11 @@
+{
+  "name": "The Blueprint",
+  "short_name": "Blueprint",
+  "description": "Your personal life headquarters.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#03A6AE",
+  "icons": []
+}
