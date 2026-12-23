@@ -1,36 +1,82 @@
 // ===================================
 // THE BLUEPRINT
-// Goals & Vision Module
+// SMART Goals & Vision Module
 // ===================================
 
 const GoalsModule = {
   goals: [],
 
-  addGoal(title, category, targetDate = "") {
+  createGoal({
+    title,
+    specific,
+    measurable,
+    achievable,
+    relevant,
+    deadline,
+    category,
+    actionSteps = []
+  }) {
+    const required = [
+      title,
+      specific,
+      measurable,
+      achievable,
+      relevant,
+      deadline,
+      category
+    ];
+
+    if (required.some(value => !value || !String(value).trim())) {
+      throw new Error("Complete every SMART goal field.");
+    }
+
     const goal = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       title,
       category,
-      targetDate,
-      milestones: [],
+
+      smart: {
+        specific,
+        measurable,
+        achievable,
+        relevant,
+        deadline
+      },
+
+      actionSteps: actionSteps.map(step => ({
+        id: crypto.randomUUID(),
+        description: step,
+        completed: false
+      })),
+
       progress: 0,
-      completed: false
+      status: "In Progress",
+      createdAt: new Date().toISOString()
     };
 
     this.goals.push(goal);
     return goal;
   },
 
-  updateProgress(id, progress) {
+  updateProgress(id, percentage) {
     const goal = this.goals.find(item => item.id === id);
 
-    if (goal) {
-      goal.progress = Math.min(100, Math.max(0, progress));
-      goal.completed = goal.progress === 100;
-    }
+    if (!goal) return;
+
+    goal.progress = Math.min(100, Math.max(0, percentage));
+
+    goal.status = goal.progress === 100
+      ? "Completed"
+      : "In Progress";
   },
 
-  getGoals() {
-    return this.goals;
+  getGoals(category = null) {
+    return category
+      ? this.goals.filter(goal => goal.category === category)
+      : this.goals;
+  },
+
+  deleteGoal(id) {
+    this.goals = this.goals.filter(goal => goal.id !== id);
   }
 };
